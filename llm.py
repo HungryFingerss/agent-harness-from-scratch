@@ -2,9 +2,6 @@ import os
 from dotenv import load_dotenv
 import requests
 import time
-import tool_specs as toolSpecs
-import json
-import tools
 
 load_dotenv()
 
@@ -19,7 +16,7 @@ class LLMError(Exception):
 
 
 def chat(messages, tool_specs):
-    body = {"model": "openai/gpt-oss-20b",
+    body = {"model": "openai/gpt-oss-120b",
         "messages": messages,
         "tools": tool_specs
         }

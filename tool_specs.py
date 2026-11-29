@@ -20,6 +20,24 @@ TOOL_SPECS = [
         {
           "type": "function",
           "function": {
+            "name": "prepare_email_change",
+            "description": "Identify the customer by their email address first to use this tool. use this tool when customer asked to change their email address with a new email address. if succeed, it will return the updated email address and old email address. it doesnt write anything, once it return the new and old email, ask the customer to confirm the change by replying 'Yes'. if failed, it will guide you with appropriate steps. Remember, this tool will never update the mail until customer reply with a 'Yes'",
+            "parameters": {
+              "type": "object",
+              "properties": {
+                "new_email": {
+                  "type": "string",
+                  "description": "customer's new email address. example: customer@gmail.com"
+                }
+              },
+              "required": ["new_email"]
+            }
+          }
+        },
+
+        {
+          "type": "function",
+          "function": {
             "name": "invoice_lines",
             "description": "customer must be identified to use this tool. use this tool to get a particular invoice/order details. if the tool call is succeed, it will return the track name, unit price and quantity. if fails, it returns the appropriate action to do next",
             "parameters": {

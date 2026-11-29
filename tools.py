@@ -77,6 +77,7 @@ def check_new_email(customer_id, new_email):
     return {"old_email": curr_mail[0],  "new_email": new_email}
 
 def update_email(customer_id, new_email):
+    # raise ToolError("test")
     verified = check_new_email(customer_id, new_email)
     cur.execute("""UPDATE Customer SET Email = ? WHERE CustomerId = ?""", (verified['new_email'],customer_id,))
     connection.commit()
